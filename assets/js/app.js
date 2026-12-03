@@ -744,12 +744,19 @@
     };
   }
 
+  /* Number(0) || 1 would silently refill an emptied pantry row on refresh */
+  function safeQtyNumber(value, fallback) {
+    if (value === null || value === undefined || value === '') return fallback;
+    var n = Number(value);
+    return isFinite(n) && n >= 0 ? n : fallback;
+  }
+
   function mapCloudItem(row) {
     var cat = row.category_id || otherCatId();
     return {
       id: row.id,
       name: row.name,
-      qty: { n: Number(row.qty_amount) || 1, u: row.qty_unit || 'pcs' },
+      qty: { n: safeQtyNumber(row.qty_amount, 1), u: row.qty_unit || 'pcs' },
       cat: cat,
       aisle: catName(cat),
       owner: row.assigned_to === cloud.userId ? 'me' : (row.assigned_to || 'me'),
@@ -764,7 +771,7 @@
     return {
       id: row.id,
       name: row.name,
-      qty: { n: Number(row.qty_amount) || 1, u: row.qty_unit || 'pcs' },
+      qty: { n: safeQtyNumber(row.qty_amount, 1), u: row.qty_unit || 'pcs' },
       cat: cat,
       expiry: row.expiry || 'On the shelf',
       level: row.level || 'full'
@@ -2518,7 +2525,8 @@
         : reason === 'Expired' ? 'Expired'
         : reason === 'Low' ? 'Running low'
         : (p.expiry || 'On the shelf');
-      return '<div class="inv-row' + (state.highlightId === p.id ? ' is-found' : '') + (low ? ' is-low' : '') + '" data-inv="' + esc(p.id) + '">' +
+      return '<div class="inv-row' + (state.highlightId === p.id ? ' is-found' : '') +
+        (low ? ' is-low' : '') + (reason === 'Out' ? ' is-out' : '') + '" data-inv="' + esc(p.id) + '">' +
         '<span class="inv-ico' + (low ? ' is-low' : '') + '">' + icon(low ? 'bulb' : 'box') + '</span>' +
         '<span class="inv-name">' + esc(p.name) + '</span>' +
         '<span class="inv-qty">' + pantryStepperHtml(p) + '</span>' +
@@ -2547,10 +2555,17 @@
     if (!p) return;
     var step = qtyStepFor(p.qty.u);
     var next = Number(p.qty.n) + direction * step;
-    p.qty.n = Math.max(0, Math.round(next * 1000) / 1000);
-    p.level = computedLow(p) ? 'low' : 'full';
-    if (p.level === 'low') p.expiry = 'Running low';
-    else if (/running low/i.test(p.expiry || '')) p.expiry = 'Just restocked';
+    var n = Math.max(0, Math.round(next * 1000) / 1000);
+    p.qty.n = n;
+    if (n <= 0) {
+      /* an emptied item stays at zero until it is actively restocked */
+      p.level = 'empty';
+      p.expiry = 'Out of stock';
+    } else {
+      p.level = computedLow(p) ? 'low' : 'full';
+      if (p.level === 'low') p.expiry = 'Running low';
+      else if (/running low|out of stock/i.test(p.expiry || '')) p.expiry = 'Just restocked';
+    }
     save();
     render();
     if (cloudMode()) {
@@ -2602,7 +2617,9 @@
         return !it.done && String(it.name || '').toLowerCase() === String(p.name || '').toLowerCase();
       });
       if (exists) return;
-      pushItem(p.name, { n: p.qty.n, u: p.qty.u }, p.cat);
+      /* an out-of-stock row has 0 on the shelf — add a sensible restock amount */
+      var n = Number(p.qty && p.qty.n) > 0 ? p.qty.n : restockAmount(p.qty);
+      pushItem(p.name, { n: n, u: (p.qty && p.qty.u) || 'pcs' }, p.cat);
       added += 1;
     });
     render();
@@ -2646,11 +2663,13 @@
     if (existing) {
       if (existing.qty.u === item.qty.u) existing.qty.n += item.qty.n;
       else existing.qty = { n: existing.qty.n, u: existing.qty.u };
-      /* a top-up should clear a stale "running low" label once the shelf
-         quantity is above the threshold again */
-      if (!computedLow(existing)) {
+      /* a top-up must also lift a row that had emptied to zero */
+      if (existing.qty.n > 0 && !computedLow(existing)) {
         existing.level = 'full';
-        if (/running low/i.test(existing.expiry || '')) existing.expiry = 'Just restocked';
+        if (/running low|out of stock/i.test(existing.expiry || '')) existing.expiry = 'Just restocked';
+      } else if (existing.qty.n > 0 && existing.level === 'empty') {
+        existing.level = 'low';
+        existing.expiry = 'Running low';
       }
       item.pantryAdded = { merged: true, n: item.qty.n, u: item.qty.u, name: existing.name };
       return existing.name + ' topped up to ' + qtyText(existing.qty);
@@ -3137,7 +3156,8 @@
         : reason === 'Expired' ? 'Expired'
         : reason === 'Low' ? 'Running low'
         : p.expiry;
-      return '<div class="pantry-row' + (low ? ' is-low' : '') + '" data-inv="' + esc(p.id) + '">' +
+      return '<div class="pantry-row' + (low ? ' is-low' : '') +
+        (reason === 'Out' ? ' is-out' : '') + '" data-inv="' + esc(p.id) + '">' +
         '<span class="pantry-ico' + (low ? ' is-low' : '') + '">' + icon(low ? 'bulb' : 'box') + '</span>' +
         '<div class="p-name">' + esc(p.name) + '</div>' +
         '<div class="p-qty">' + pantryStepperHtml(p) + '</div>' +

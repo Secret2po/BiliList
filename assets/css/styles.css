@@ -2734,3 +2734,9 @@ html.theme-switching *::after {
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .breakdown-row .bd-name { flex: 1 1 auto; }
+
+/* emptied pantry rows stay visibly at zero until restocked */
+.inv-row.is-out .qty-val, .pantry-row.is-out .qty-val { color: var(--danger-text); }
+.inv-row.is-out .inv-ico, .pantry-row.is-out .pantry-ico {
+  background: var(--danger-bg); color: var(--danger-text);
+}
