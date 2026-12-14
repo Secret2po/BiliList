@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1910" height="1180" viewBox="0 0 1910 1180" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <path d="M0,0 L10,3.5 L0,7 z" fill="#14245C"/>
+    </marker>
+    <marker id="ahs" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto-start-reverse">
+      <path d="M10,0 L0,3.5 L10,7 z" fill="#14245C"/>
+    </marker>
+  </defs>
+  <rect width="1910" height="1180" fill="#ffffff"/>
+
+  <!-- title -->
+  <text x="40" y="34" font-size="21" font-weight="bold" fill="#000">Figure 6</text>
+  <text x="40" y="60" font-size="17" font-style="italic" fill="#000">Data Flow of BiliLIST: A Shared Household Grocery and Task Management System</text>
+
+  <!-- ============ EXTERNAL ENTITIES ============ -->
+  <g fill="#EAF1FB" stroke="#14245C" stroke-width="1.6">
+    <rect x="24" y="150" width="176" height="66" rx="4"/>
+    <rect x="24" y="330" width="176" height="66" rx="4"/>
+    <rect x="24" y="640" width="176" height="66" rx="4"/>
+    <rect x="1690" y="376" width="180" height="90" rx="4"/>
+    <rect x="1690" y="744" width="180" height="88" rx="4"/>
+  </g>
+  <g font-size="15" font-weight="bold" fill="#14245C" text-anchor="middle">
+    <text x="112" y="178">User / Visitor</text><text x="112" y="197" font-size="12" font-weight="normal">prospective account</text>
+    <text x="112" y="358">Google Account</text><text x="112" y="377" font-size="12" font-weight="normal">OAuth provider</text>
+    <text x="112" y="668">Household Member</text><text x="112" y="687" font-size="12" font-weight="normal">Owner / Editor / Viewer</text>
+    <text x="1780" y="414">Gmail</text><text x="1780" y="436" font-size="12" font-weight="normal">Email Service</text>
+    <text x="1780" y="782">Browser</text><text x="1780" y="804" font-size="12" font-weight="normal">Realtime Channel</text>
+  </g>
+
+  <!-- ============ PROCESSES ============ -->
+  <g fill="#FFFFFF" stroke="#2C7749" stroke-width="1.8">
+    <rect x="268" y="150" width="196" height="66" rx="16"/>
+    <rect x="268" y="268" width="196" height="66" rx="16"/>
+    <rect x="268" y="386" width="196" height="66" rx="16"/>
+    <rect x="268" y="504" width="196" height="66" rx="16"/>
+    <rect x="268" y="640" width="196" height="66" rx="16"/>
+    <rect x="586" y="268" width="204" height="66" rx="16"/>
+    <rect x="586" y="640" width="204" height="66" rx="16"/>
+    <rect x="940" y="128" width="214" height="62" rx="16"/>
+    <rect x="940" y="230" width="214" height="62" rx="16"/>
+    <rect x="940" y="332" width="214" height="62" rx="16"/>
+    <rect x="940" y="434" width="214" height="62" rx="16"/>
+    <rect x="940" y="536" width="214" height="62" rx="16"/>
+    <rect x="940" y="640" width="214" height="62" rx="16"/>
+    <rect x="940" y="758" width="214" height="62" rx="16"/>
+    <rect x="940" y="1010" width="214" height="62" rx="16"/>
+  </g>
+  <g font-size="13.5" font-weight="bold" fill="#173033" text-anchor="middle">
+    <text x="366" y="172">1.0</text><text x="366" y="196">Landing / Login Page</text>
+    <text x="366" y="290">2.0</text><text x="366" y="314">Registration</text>
+    <text x="366" y="408">2.1</text><text x="366" y="432">OTP Verification</text>
+    <text x="366" y="526">2.2</text><text x="366" y="550">Authentication</text>
+    <text x="366" y="662">2.3</text><text x="366" y="686">Password Reset</text>
+    <text x="688" y="290">3.0</text><text x="688" y="314">Dashboard</text>
+    <text x="688" y="662">4.0</text><text x="688" y="686">Household Management</text>
+    <text x="1047" y="150">3.1</text><text x="1047" y="172">List Management</text>
+    <text x="1047" y="252">3.2</text><text x="1047" y="274">Category Management</text>
+    <text x="1047" y="354">3.3</text><text x="1047" y="376">Pantry &amp; Inventory</text>
+    <text x="1047" y="456">3.4</text><text x="1047" y="478">Calendar &amp; Events</text>
+    <text x="1047" y="558">3.5</text><text x="1047" y="580">Spending Insights</text>
+    <text x="1047" y="662">4.1</text><text x="1047" y="684">Notifications</text>
+    <text x="1047" y="780">5.0</text><text x="1047" y="802">Realtime Sync</text>
+    <text x="1047" y="1032">6.0</text><text x="1047" y="1054">Invitation Service</text>
+  </g>
+
+  <!-- ============ DATA STORES ============ -->
+  <g stroke="#D9A441" stroke-width="1.8" fill="#FDF7E8">
+    <path d="M1360,140 h280 v64 h-280 z"/>
+    <path d="M1360,250 h280 v64 h-280 z"/>
+    <path d="M1360,360 h280 v64 h-280 z"/>
+    <path d="M1360,470 h280 v64 h-280 z"/>
+    <path d="M1360,580 h280 v64 h-280 z"/>
+    <path d="M1360,690 h280 v64 h-280 z"/>
+    <path d="M1360,800 h280 v64 h-280 z"/>
+    <path d="M1360,910 h280 v64 h-280 z"/>
+  </g>
+  <g font-size="13.5" fill="#14245C" text-anchor="middle" font-weight="bold">
+    <text x="1500" y="167">D1  Accounts &amp; Profiles</text>
+    <text x="1500" y="277">D2  Households &amp; Members</text>
+    <text x="1500" y="387">D3  Lists &amp; Items</text>
+    <text x="1500" y="497">D4  Pantry &amp; Inventory</text>
+    <text x="1500" y="607">D5  Categories</text>
+    <text x="1500" y="717">D6  Events</text>
+    <text x="1500" y="827">D7  Notifications</text>
+    <text x="1500" y="937">D8  Invitations</text>
+  </g>
+</svg>
